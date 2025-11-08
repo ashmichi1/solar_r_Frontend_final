@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import "./UserForm.css";
-import { Link, Navigate } from "react-router-dom";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 interface FormData {
   email: string;
@@ -24,7 +23,7 @@ interface UserType {
 
 export default function UserForm() {
   const [formData, setFormData] = useState<FormData>({
-    email:'',
+    email: '',
     username: '',
     password: '',
     tipo_id: ''
@@ -53,7 +52,7 @@ export default function UserForm() {
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
-    if (!formData.email.trim()) newErrors.email = 'El email es requerido'
+    if (!formData.email.trim()) newErrors.email = 'El email es requerido';
     if (!formData.username.trim()) newErrors.username = 'El nombre de usuario es requerido';
     if (!formData.password.trim()) newErrors.password = 'La contraseña es requerida';
     if (!formData.tipo_id) newErrors.tipo_id = 'Selecciona un tipo de usuario';
@@ -80,8 +79,7 @@ export default function UserForm() {
       });
 
       if (response.ok) {
-   
-        setFormData({ email:'',username: '', password: '', tipo_id: '' });
+        setFormData({ email: '', username: '', password: '', tipo_id: '' });
         setErrors({});
         navigate('/terminos');
       } else {
@@ -96,12 +94,11 @@ export default function UserForm() {
   };
 
   return (
-    <div className="register-wrapper">
+    <div className="register-container">
       <div className="register-card">
-        <h1 className="register-logo">⚡ Solar Revolution</h1>
+        <h1 className="register-logo">Revolución Solar⚡</h1>
         <p className="register-subtitle">Crear nuevo usuario</p>
 
-        {/* Campo Username */}
         <div className="form-group">
           <label>Nombre de Usuario</label>
           <input
@@ -115,8 +112,6 @@ export default function UserForm() {
           {errors.username && <span className="error-text">{errors.username}</span>}
         </div>
 
-
-         {/* Campo Username */}
         <div className="form-group">
           <label>Email</label>
           <input
@@ -130,9 +125,6 @@ export default function UserForm() {
           {errors.email && <span className="error-text">{errors.email}</span>}
         </div>
 
-
-
-        {/* Campo Password */}
         <div className="form-group">
           <label>Contraseña</label>
           <input
@@ -146,7 +138,6 @@ export default function UserForm() {
           {errors.password && <span className="error-text">{errors.password}</span>}
         </div>
 
-        {/* Radios */}
         <div className="form-group">
           <label>Tipo de Usuario</label>
           <div className="radio-group">
@@ -169,8 +160,6 @@ export default function UserForm() {
         <button className="btn-register" onClick={handleSubmit} disabled={loading}>
           {loading ? "Creando..." : "Crear usuario ✅"}
         </button>
-
-       
       </div>
     </div>
   );

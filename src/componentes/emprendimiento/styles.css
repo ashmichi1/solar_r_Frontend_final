@@ -1,29 +1,28 @@
-:root {
-  --vite-purple: #646cff;
-  --vite-yellow: #ffd62e;
-  --vite-violet: #3f51b5;
-  --vite-indigo: #7f85ff;
-  --vite-charcoal: #1e1e28;
-  --vite-gray: #d9dae0;
+::root {
+  --azul-principal: #4498fa;
+  --verde-acento: #47b3a3;
+  --rosado-acento: #f589f0;
+  --gris-oscuro: #213547;
+  --gris-claro: #f9fafb;
+  --blanco: #ffffff;
 }
 
-/* 🧱 Contenedor general */
 .lista-container {
-  background-color: #f9fafb;
+  background-color: var(--gris-claro);
   min-height: 100vh;
   padding: 2rem;
 }
 
-/* 🔹 Título */
+
 .titulo-principal {
-  color: var(--vite-violet);
+  color: var(--azul-principal);
   font-size: 2rem;
   font-weight: bold;
   margin-bottom: 2rem;
   text-align: left;
 }
 
-/* 📦 Cards */
+
 .cards-container {
   display: flex;
   flex-direction: column;
@@ -31,31 +30,36 @@
 }
 
 .card-proyecto {
-  background-color: #ffffff;
-  border-left: 6px solid var(--vite-purple);
+  background-color: var(--blanco);
+  border-left: 6px solid var(--verde-acento);
   border-radius: 1rem;
   padding: 1.5rem 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(68, 152, 250, 0.15);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  transition: transform 0.3s ease;
 }
 
-/* 🏷️ Textos dentro de la card */
+.card-proyecto:hover {
+  transform: translateY(-3px);
+}
+
 .nombre-proyecto {
   font-size: 1.5rem;
-  color: var(--vite-charcoal);
+  color: var(--gris-oscuro);
   margin-bottom: 0.5rem;
 }
 
 .tipo-energia {
   font-weight: bold;
+  color: var(--verde-acento);
   margin-bottom: 0.5rem;
 }
 
 .descripcion-proyecto {
-  color: #555;
+  color: #333;
   max-width: 700px;
   margin-bottom: 1rem;
 }
@@ -76,36 +80,35 @@
   transition: all 0.2s ease;
 }
 
-/* Botón principal */
+
 .btn-detalles {
-  background-color: var(--vite-purple);
-  color: #ffffff;
+  background-color: var(--azul-principal);
+  color: var(--blanco);
 }
 
 .btn-detalles:hover {
-  background-color: var(--vite-indigo);
+  background-color: var(--rosado-acento);
 }
 
-/* Botón secundario */
+
 .btn-inversiones {
-  background-color: var(--vite-yellow);
-  color: var(--vite-charcoal);
+  background-color: var(--verde-acento);
+  color: var(--blanco);
 }
 
 .btn-inversiones:hover {
-  background-color: #ffe563;
+  background-color: var(--azul-principal);
 }
 
-/* 📊 Total de proyectos */
 .total-container {
   margin-top: 2rem;
   padding-top: 1rem;
-  border-top: 2px solid var(--vite-gray);
+  border-top: 2px solid var(--verde-acento);
   text-align: left;
 }
 
 .total-texto {
-  color: var(--vite-violet);
+  color: var(--rosado-acento);
   font-weight: bold;
   font-size: 1.1rem;
 }

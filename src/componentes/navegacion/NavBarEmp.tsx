@@ -28,7 +28,7 @@ export default function NavBar() {
 
   return (
     <nav className="top-nav">
-      <div className="logo">⚡ Solar Revolution</div>
+    
 
       <ul className="nav-links">
         <li><Link to="/">Inicio</Link></li>

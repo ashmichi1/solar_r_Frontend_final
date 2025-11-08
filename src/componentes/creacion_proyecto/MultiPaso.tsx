@@ -26,8 +26,7 @@ export interface FormData {
 const MultiPaso: React.FC = () => {
   const [step, setStep] = useState(1);
   const totalSteps = 4;
-
-  const [errors, setErrors] = useState<{[key: string]: string}>({});
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState<FormData>({
@@ -50,7 +49,7 @@ const MultiPaso: React.FC = () => {
   };
 
   const validateStep = () => {
-    const newErrors: {[key: string]: string} = {};
+    const newErrors: { [key: string]: string } = {};
 
     if (step === 1) {
       if (!formData.nombre) newErrors.nombre = "El nombre es obligatorio";
@@ -78,73 +77,62 @@ const MultiPaso: React.FC = () => {
   const prevStep = () => setStep(prev => prev - 1);
 
   const handleSubmit = async () => {
-    
-            console.log("Datos finales:", formData);
-            // Guardar los datos en la base de datos
-            const response = await fetch('http://localhost:3000/proyecto', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            });
+    console.log("Datos finales:", formData);
+    const response = await fetch('http://localhost:3000/proyecto', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
 
-            console.log("🌐 detas que llegan:", response);
-        
-            if (!response.ok) {
-                throw new Error("Error en la API");
-            }
-  
-            const data = await response.json();
-            console.log("✅ Respuesta de la API:", data);
-            alert("Proyecto creado con éxito 🎉");
-            navigate('/emprendedor/lista');
+    if (!response.ok) throw new Error("Error en la API");
 
-    
-
+    const data = await response.json();
+    console.log("✅ Respuesta de la API:", data);
+    alert("Proyecto creado con éxito 🎉");
+    navigate('/emprendedor/lista');
   };
 
   return (
-     <>
-    {/* ✅ Barra de navegación */}
-    <NavBarEmp />
+    <>
+      {/* ✅ Barra de navegación */}
+      <NavBarEmp />
 
-    {/* ✅ Contenido ajustado hacia abajo */}
-    <div className="mp-container" style={{ marginTop: "70px" }}>
-      <div className="mp-box">
-        
-        <ProgressBar step={step} total={totalSteps} />
+      {/* ✅ Contenedor centrado */}
+      <div className="mp-wrapper">
+        <div className="mp-box">
 
-        <h2 className="mp-title">Crear Nuevo Proyecto</h2>
-        <p className="mp-step">Paso {step} de {totalSteps}</p>
+          <ProgressBar step={step} total={totalSteps} />
 
-        <div key={step} className="step-transition">
-          {step === 1 && <Paso1 data={formData} update={updateFormData} errors={errors} />}
-          {step === 2 && <Paso2 data={formData} update={updateFormData} errors={errors} />}
-          {step === 3 && <Paso3 data={formData} update={updateFormData} errors={errors} />}
-          {step === 4 && <Paso4 data={formData} update={updateFormData} errors={errors} />}
-        </div>
+          <h2 className="mp-title">Crear Nuevo Proyecto</h2>
+          <p className="mp-step">Paso {step} de {totalSteps}</p>
 
-        <div className="mp-buttons">
-          {step > 1 && (
-            <button className="btn-secondary" onClick={prevStep}>
-              ⬅ Atrás
-            </button>
-          )}
+          <div key={step} className="step-transition">
+            {step === 1 && <Paso1 data={formData} update={updateFormData} errors={errors} />}
+            {step === 2 && <Paso2 data={formData} update={updateFormData} errors={errors} />}
+            {step === 3 && <Paso3 data={formData} update={updateFormData} errors={errors} />}
+            {step === 4 && <Paso4 data={formData} update={updateFormData} errors={errors} />}
+          </div>
 
-          {step < totalSteps ? (
-            <button className="btn-primary" onClick={nextStep}>
-              Siguiente ➜
-            </button>
-          ) : (
-            <button className="btn-success" onClick={handleSubmit}>
-              ✅ Enviar Proyecto
-            </button>
-          )}
+          <div className="mp-buttons">
+            {step > 1 && (
+              <button className="btn-secondary" onClick={prevStep}>
+                ⬅ Atrás
+              </button>
+            )}
+
+            {step < totalSteps ? (
+              <button className="btn-primary" onClick={nextStep}>
+                Siguiente ➜
+              </button>
+            ) : (
+              <button className="btn-success" onClick={handleSubmit}>
+                ✅ Enviar Proyecto
+              </button>
+            )}
+          </div>
         </div>
       </div>
-    </div>
-  </>
+    </>
   );
 };
 

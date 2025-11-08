@@ -14,6 +14,7 @@ import InversionesLista from './componentes/inversion/InversionesLista';
 import ProyectosBusquedaFiltrada from './componentes/Proyectos/ProyectosBusquedaFiltrada';
 import CrearInversion from './componentes/inversion/CrearInversion';
 import TerminosReferencia from './componentes/usuario/TerminosReferencia';
+import Inicio from './componentes';
 
 function App() {
   
@@ -21,6 +22,7 @@ function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<Inicio />} />
         <Route path="/terminos" element={<TerminosReferencia />} />
         <Route path="/usuarios/crear" element={<UserForm />} />
         <Route path="/login" element={<LoginForm />} />

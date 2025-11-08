@@ -87,9 +87,9 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="login-wrapper">
+    <div className="login-container">
       <div className="login-card">
-        <h1 className="login-logo">⚡ Solar Revolution</h1>
+        <h1 className="login-logo">Revolución Solar⚡</h1>
         <p className="login-subtitle">Inicia sesión para continuar</p>
 
         <div className="form-group">
@@ -122,7 +122,6 @@ export default function LoginForm() {
           {loading ? "Ingresando..." : "Ingresar ✅"}
         </button>
 
-        {/* ✅ Link para registrarse */}
         <p className="register-text">
           ¿No tienes cuenta?
           <Link to="/usuarios/crear" className="register-link">Crear cuenta</Link>
